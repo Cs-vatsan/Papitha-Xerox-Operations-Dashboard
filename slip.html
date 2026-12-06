@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Slip #{{ job['id'] }}</title>
+
+    <!-- Linking the main CSS for consistent look -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Print settings -->
+    <!-- When printing receipt, remove buttons and make background plain -->
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Small slip card -->
+<!-- This acts like a token/receipt for customer (just like courier slip or token number) -->
+<div class="slip-card">
+    <h2>Papitha Xerox – Job Slip</h2>
+
+    <!-- Showing job details clearly -->
+    <!-- Helps both customer and shop owner refer to the correct order -->
+    <p><strong>Job ID:</strong> {{ job['id'] }}</p>
+    <p><strong>Job Title:</strong> {{ job['job_title'] }}</p>
+    <p><strong>Customer:</strong> {{ job['customer_name'] }}</p>
+    <p><strong>Mobile:</strong> {{ job['phone'] }}</p>
+    <p><strong>Job Type:</strong> {{ job['job_type'] }}</p>
+    <p><strong>Delivery Date:</strong> {{ job['due_date'] }}</p>
+    <p><strong>Notes:</strong> {{ job['notes'] }}</p>
+    <p><strong>Status:</strong> {{ 'Completed' if job['is_done'] else 'Pending' }}</p>
+
+    <!-- Print button -->
+    <!-- This prints only the slip (buttons disappear because of @media print above) -->
+    <button class="no-print" onclick="window.print()">Print Slip</button>
+
+    <!-- Back button -->
+    <!-- Returns to main dashboard -->
+    <a class="no-print" href="{{ url_for('index') }}">Back</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Papitha Xerox Task Manager</title>
+
+    <!-- We link the style.css file which keeps the UI clean and professional -->
+    <!-- Flask's url_for helps find the file correctly when running locally or hosted online -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+<!-- This is our app's identity like a board outside a shop -->
+<header>
+    <h1>Papitha Xerox — Print & eSeva Task Manager</h1>
+    <p>Track printing, online applications, binding work, due dates & delivery reminders — no more forgetting jobs 💡</p>
+</header>
+
+
+<!-- TOP BAR -->
+<!-- Shows which user is logged in (useful if multiple staff use same system) -->
+<!-- Logout button placed here like clock-out function -->
+<div class="top-bar">
+    <span>Logged in as: {{ session.get('username') }}</span>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+
+
+<!-- ADD NEW JOB SECTION -->
+<!-- This form helps us collect job details when customer walks into Xerox shop -->
+<!-- Instead of paper note or mobile note, this digital entry avoids mistakes -->
+<div class="create-form">
+
+    <!-- FLASH MESSAGES -->
+    <!-- Shows immediate success or error feedback after submitting -->
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h2>Add New Job</h2>
+
+    <form method="POST">
+
+        <!-- Job Title -->
+        <!-- The main work name like "10 colour print", "Aadhar update" -->
+        <label>Job Title *</label>
+        <input type="text" name="job_title" placeholder="e.g., 20 colour prints + lamination">
+
+        <!-- Customer Details -->
+        <!-- Helps us remember for whom the work is (shop gets multiple Aruns 😄) -->
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" placeholder="e.g., Arun">
+
+        <!-- Mobile number -->
+        <!-- Optional but useful if reminding through WhatsApp -->
+        <label>Customer Mobile</label>
+        <input type="text" name="phone" placeholder="WhatsApp number if follow-up needed">
+
+        <!-- Job category -->
+        <!-- Grouping work types makes tracking easier -->
+        <label>Job Type</label>
+        <select name="job_type">
+            <option value="">Select</option>
+            <option>Print</option>
+            <option>Spiral Binding</option>
+            <option>Lamination</option>
+            <option>Photo Copy</option>
+            <option>Online Application</option>
+            <option>ID Card / Photo</option>
+        </select>
+
+        <!-- Delivery Date -->
+        <!-- Customer usually asks “When will it be ready?” — date avoids confusion -->
+        <label>Delivery Date</label>
+        <input type="date" name="due_date">
+
+        <!-- Notes field -->
+        <!-- For extra info like file type, portal name, payment pending, urgent, etc -->
+        <label>Job Notes (special instructions, portal name, urgent, soft copy, etc.)</label>
+        <textarea name="notes"></textarea>
+
+        <!-- Save button -->
+        <!-- Sends input to backend to save in DB -->
+        <button type="submit">Save Job</button>
+    </form>
+</div>
+
+
+
+<!-- JOB LIST SECTION -->
+<!-- This section shows all job statuses — like order list on a restaurant screen -->
+<div class="job-list">
+    <h2>All Jobs</h2>
+
+    <!-- SEARCH + FILTER BAR -->
+    <!-- Helps quickly find customer name, phone, or job when list grows long -->
+    <form method="GET" class="search-filter-form">
+
+        <!-- Search bar -->
+        <input type="text" name="search"
+               placeholder="Search by job / customer / phone"
+               value="{{ request.args.get('search','') }}">
+
+        <!-- Pending / Completed Filter -->
+        <select name="status">
+            <option value="all" {% if request.args.get('status','all')=='all' %}selected{% endif %}>All</option>
+            <option value="pending" {% if request.args.get('status')=='pending' %}selected{% endif %}>Pending</option>
+            <option value="done" {% if request.args.get('status')=='done' %}selected{% endif %}>Completed</option>
+        </select>
+
+        <!-- Submit button for filter -->
+        <button type="submit">Apply</button>
+
+        <!-- CSV Export -->
+        <!-- Useful for monthly records, Excel view, business summary -->
+        <a class="btn-link" href="{{ url_for('export_jobs') }}">Download CSV</a>
+    </form>
+
+    <!-- JOB TABLE DISPLAY -->
+    <!-- Shows every job like a clear business register -->
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Job / Customer</th>
+            <th>Type</th>
+            <th>Due</th>
+            <th>Notes</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for job in jobs %}
+        <tr class="{{ 'finished' if job['is_done'] else 'pending' }}">
+
+            <td>{{ job['id'] }}</td>
+
+            <td>
+                <strong>{{ job['job_title'] }}</strong><br>
+                <small>{{ job['customer_name'] }} | {{ job['phone'] }}</small>
+            </td>
+
+            <td>{{ job['job_type'] }}</td>
+            <td>{{ job['due_date'] }}</td>
+            <td>{{ job['notes'] }}</td>
+
+            <td>{{ 'Completed' if job['is_done'] else 'Pending' }}</td>
+
+            <!-- ACTION BUTTONS -->
+            <!-- Edit: change job details -->
+            <!-- Slip: print small receipt for customer -->
+            <!-- WhatsApp: send message with one click -->
+            <!-- Delete: remove if duplicate or cancelled -->
+            <td>
+                <a href="{{ url_for('edit', job_id=job['id']) }}">Edit</a>
+                <a href="{{ url_for('slip', job_id=job['id']) }}">Slip</a>
+
+                {% if job['phone'] %}
+                  <a href="{{ url_for('whatsapp', job_id=job['id']) }}">WhatsApp</a>
+                {% endif %}
+
+                <form action="{{ url_for('delete', job_id=job['id']) }}" method="post"
+                      style="display:inline;"
+                      onsubmit="return confirm('Delete this job?');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+
+        </tr>
+        {% else %}
+        <!-- Shown only when no jobs exist -->
+        <tr><td colspan="7">No jobs yet. Add your first Xerox / eSeva job above 👍</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    This tool supports small business workflow with simplicity — proudly built for Papitha Xerox ©
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* General Page Style */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f2f4f7;
+}
+
+/* Header */
+header {
+    background: #004aad;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin: 3px 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Container Cards */
+.create-form, .job-list, .edit-form {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Labels & Inputs */
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d1d1;
+    border-radius: 6px;
+    margin-top: 5px;
+}
+
+/* Save Button */
+button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: none;
+    background: #0077ff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background: #005ec2;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    font-size: 14px;
+}
+
+tr.pending {
+    background-color: #fff9db;
+}
+
+tr.finished {
+    background-color: #d9ffe3;
+}
+
+/* Action hyperlinks */
+a {
+    color: #0077ff;
+    font-weight: bold;
+    margin-right: 10px;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* Flash Messages */
+.flash {
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+.flash.success {
+    background: #d4edda;
+    color: #155724;
+}
+.flash.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 13px;
+    color: #555;
+    margin-top: 30px;
+}
+/* Top bar (user + logout) */
+.top-bar {
+    max-width: 900px;
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+/* Search + filter form */
+.search-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.search-filter-form input[type="text"] {
+    flex: 1;
+}
+
+.search-filter-form select {
+    min-width: 120px;
+}
+
+.btn-link {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #0077ff;
+    background: #e6f0ff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Slip card */
+.slip-card {
+    max-width: 500px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}

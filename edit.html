@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job – Papitha Xerox</title>
+
+    <!-- Linking our main CSS for styling -->
+    <!-- Keeps the look same across pages -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Page heading -->
+<!-- Shows user they are editing an existing job -->
+<header>
+    <h1>Edit Job — Papitha Xerox Task Manager</h1>
+</header>
+
+<!-- Edit form container design -->
+<div class="edit-form">
+
+    <!-- Flash messages (success/error updates) -->
+    <!-- Example: "Updated Successfully" or "Field missing" -->
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Form to update existing job -->
+    <!-- All fields come pre-filled from database -->
+    <form method="POST">
+
+        <!-- Job Title (required) -->
+        <!-- Main task name (print, binding, etc.) -->
+        <label>Job Title *</label>
+        <input type="text" name="job_title" value="{{ job['job_title'] }}">
+
+        <!-- Customer name -->
+        <!-- Helps identify the job owner -->
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" value="{{ job['customer_name'] }}">
+
+        <!-- Customer mobile -->
+        <!-- For WhatsApp follow-up -->
+        <label>Mobile</label>
+        <input type="text" name="phone" value="{{ job['phone'] }}">
+
+        <!-- Job Type -->
+        <!-- Print / Lamination / eSeva etc -->
+        <label>Job Type</label>
+        <input type="text" name="job_type" value="{{ job['job_type'] }}">
+
+        <!-- Due date -->
+        <!-- Helps avoid forgetting deadlines -->
+        <label>Delivery Date</label>
+        <input type="date" name="due_date" value="{{ job['due_date'] }}">
+
+        <!-- Extra notes -->
+        <!-- Example: urgent, softcopy pending -->
+        <label>Notes</label>
+        <textarea name="notes">{{ job['notes'] }}</textarea>
+
+        <!-- Completion checkbox -->
+        <!-- Tick when work is done -->
+        <label>
+            <input type="checkbox" name="is_done" {% if job['is_done'] %}checked{% endif %}>
+            Mark as Completed
+        </label>
+
+        <!-- Save button updates DB -->
+        <button type="submit">Save Changes</button>
+
+        <!-- Back button returns to homepage list -->
+        <a href="{{ url_for('index') }}">Back</a>
+    </form>
+</div>
+
+<!-- Footer branding -->
+<footer>
+    © Papitha Xerox – Flask Project
+</footer>
+
+</body>
+</html>

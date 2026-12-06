@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login – Papitha Xerox Manager</title>
+
+    <!-- Linking our CSS file placed under /static folder -->
+    <!-- Using url_for so Flask can correctly locate files even if deployed online -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Simple Header to represent our brand -->
+<!-- Looks small but gives professional touch just like a billing section in shop -->
+<header>
+    <h1>Papitha Xerox — Task Manager Login</h1>
+    <p>Secure access for shop staff (so random people cannot see job list)</p>
+</header>
+
+<!-- Main login card section -->
+<!-- create-form class reused to maintain same design style as form on index page -->
+<div class="create-form">
+
+    <!-- Flash messages -->
+    <!-- Shows feedback like "Wrong password" or "Login successful" -->
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h2>Login</h2>
+
+    <!-- Login Form -->
+    <!-- Here user enters username + password -->
+    <!-- No registration screen because in small shop usually only owner and 1 staff uses -->
+    <!-- Username = admin / Password = admin123 (default, can change in DB) -->
+    <form method="POST">
+
+        <!-- Username Input -->
+        <!-- Kept placeholder visible so user knows the default format -->
+        <label>Username</label>
+        <input type="text" name="username" placeholder="admin">
+
+        <!-- Password Input -->
+        <label>Password</label>
+        <input type="password" name="password" placeholder="admin123">
+
+        <!-- Login Button -->
+        <!-- Form submitted to /login route -->
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer>
+    © Papitha Xerox – Built proudly as part of project & real store workflow by Chinna (Srivatsan)
+</footer>
+
+</body>
+</html>
